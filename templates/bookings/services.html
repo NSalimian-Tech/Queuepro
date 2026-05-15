@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="mb-10">
+    <div class="hero bg-gradient-to-br from-primary to-secondary text-primary-content rounded-box shadow-xl">
+        <div class="hero-content text-center py-16">
+            <div class="max-w-3xl">
+                <div class="badge badge-outline badge-lg mb-4">
+                    Professional Services
+                </div>
+
+                <h1 class="text-5xl font-bold">
+                    Choose the service that fits your needs
+                </h1>
+
+                <p class="py-6 text-lg opacity-90">
+                    Book appointments with confidence, avoid scheduling conflicts,
+                    and manage your time through a simple and modern booking experience.
+                </p>
+
+                <a href="{% url 'appointment-create' %}" class="btn btn-accent btn-lg">
+                    Book an Appointment
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-8">
+    <div class="flex justify-between items-end">
+        <div>
+            <h2 class="text-3xl font-bold">Available Services</h2>
+            <p class="text-gray-500 mt-2">
+                Select a service below to start your booking.
+            </p>
+        </div>
+
+        <div class="badge badge-primary badge-lg">
+            {{ services|length }} Services
+        </div>
+    </div>
+</section>
+
+<section class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+    {% for service in services %}
+
+        <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition duration-300 border border-base-300">
+            <div class="card-body">
+
+                <div class="flex justify-between items-start mb-4">
+                    <div class="avatar">
+    <div class="bg-base-200 rounded-full w-16 h-16 flex items-center justify-center overflow-visible">
+        <span class="text-3xl flex items-center justify-center" style="line-height: 1;">
+            {% if "Doctor" in service.name %}
+                🩺
+            {% elif "Legal" in service.name %}
+                ⚖️
+            {% elif "Career" in service.name %}
+                💼
+            {% else %}
+                📅
+            {% endif %}
+        </span>
+    </div>
+</div>
+
+                    <div class="badge badge-secondary">
+                        {{ service.duration_minutes }} min
+                    </div>
+                </div>
+
+                <h2 class="card-title text-2xl">
+                    {{ service.name }}
+                </h2>
+
+                {% if service.description %}
+                    <p class="text-gray-500 mt-3 min-h-20">
+                        {{ service.description }}
+                    </p>
+                {% else %}
+                    <p class="text-gray-500 mt-3 min-h-20">
+                        A professional appointment service designed to help you manage your schedule efficiently.
+                    </p>
+                {% endif %}
+
+                <div class="divider"></div>
+
+                <div class="space-y-2 text-sm text-gray-500">
+                    <p>✓ Business-hour availability</p>
+                    <p>✓ Conflict-free booking</p>
+                    <p>✓ Easy appointment management</p>
+                </div>
+
+                <div class="card-actions mt-6">
+                    <a href="{% url 'appointment-create' %}?service={{ service.id }}"
+                       class="btn btn-primary w-full">
+                        Book This Service
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    {% empty %}
+
+        <div class="col-span-3">
+            <div class="alert">
+                <span>No services are available yet.</span>
+            </div>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

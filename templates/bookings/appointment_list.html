@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="mb-8">
+    <div class="bg-base-100 rounded-box shadow-xl border border-base-300 p-8">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+
+            <div>
+                <div class="badge badge-primary mb-3">
+                    Appointment Center
+                </div>
+
+                <h1 class="text-4xl font-bold">
+                    Dashboard
+                </h1>
+
+                <p class="text-gray-500 mt-2">
+                    Manage your appointments and booking status.
+                </p>
+            </div>
+
+            <a href="{% url 'service-list' %}" class="btn btn-primary">
+                + New Appointment
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+
+    <div class="card bg-base-100 shadow border border-base-300">
+        <div class="card-body">
+            <p class="text-sm text-gray-500">Total</p>
+            <h2 class="text-3xl font-bold text-primary">{{ total_appointments }}</h2>
+        </div>
+    </div>
+
+    <div class="card bg-base-100 shadow border border-base-300">
+        <div class="card-body">
+            <p class="text-sm text-gray-500">Pending</p>
+            <h2 class="text-3xl font-bold text-warning">{{ pending_appointments }}</h2>
+        </div>
+    </div>
+
+    <div class="card bg-base-100 shadow border border-base-300">
+        <div class="card-body">
+            <p class="text-sm text-gray-500">Confirmed</p>
+            <h2 class="text-3xl font-bold text-success">{{ confirmed_appointments }}</h2>
+        </div>
+    </div>
+
+    <div class="card bg-base-100 shadow border border-base-300">
+        <div class="card-body">
+            <p class="text-sm text-gray-500">Cancelled</p>
+            <h2 class="text-3xl font-bold text-error">{{ cancelled_appointments }}</h2>
+        </div>
+    </div>
+
+</section>
+
+<section class="bg-base-100 rounded-box shadow border border-base-300 p-5 mb-8">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+
+        <div>
+            <h2 class="text-2xl font-bold">My Appointments</h2>
+            <p class="text-gray-500 text-sm mt-1">
+                Search and filter your bookings.
+            </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-3 w-full md:w-auto">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search..."
+                class="input input-bordered w-full md:w-56"
+                hx-get="{% url 'appointment-list' %}"
+                hx-target="#appointment-results"
+                hx-trigger="keyup changed delay:400ms"
+                hx-include="[name='status']"
+            >
+
+            <select
+                class="select select-bordered w-full md:w-44"
+                name="status"
+                hx-get="{% url 'appointment-list' %}"
+                hx-target="#appointment-results"
+                hx-trigger="change"
+                hx-include="[name='search']"
+            >
+                <option value="">All</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="cancelled">Cancelled</option>
+                <option value="completed">Completed</option>
+            </select>
+
+        </div>
+
+    </div>
+</section>
+
+<div id="appointment-results" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+    {% include "bookings/appointment_cards.html" %}
+</div>
+
+{% endblock %}

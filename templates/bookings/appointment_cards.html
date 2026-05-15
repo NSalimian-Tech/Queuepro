@@ -1,0 +1,72 @@
+{% for appointment in appointments %}
+
+<div class="card bg-base-100 shadow-md border border-base-300">
+    <div class="card-body p-5">
+
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <h2 class="text-lg font-bold leading-snug">
+                    {{ appointment.service.name }}
+                </h2>
+                <p class="text-sm text-gray-500 mt-1">
+                    {{ appointment.service.duration_minutes }} min session
+                </p>
+            </div>
+
+            {% if appointment.status == 'pending' %}
+                <span class="badge badge-warning badge-sm">Pending</span>
+            {% elif appointment.status == 'confirmed' %}
+                <span class="badge badge-success badge-sm">Confirmed</span>
+            {% elif appointment.status == 'cancelled' %}
+                <span class="badge badge-error badge-sm">Cancelled</span>
+            {% elif appointment.status == 'completed' %}
+                <span class="badge badge-info badge-sm">Completed</span>
+            {% endif %}
+        </div>
+
+        <div class="bg-base-200 rounded-box p-4 mt-4 text-sm space-y-2">
+            <p><span class="font-semibold">Date:</span> {{ appointment.date }}</p>
+            <p><span class="font-semibold">Time:</span> {{ appointment.time }}</p>
+            <p><span class="font-semibold">Booked by:</span> {{ appointment.user.username }}</p>
+        </div>
+
+        {% if appointment.notes %}
+            <p class="text-sm text-gray-500 mt-4">
+                {{ appointment.notes }}
+            </p>
+        {% endif %}
+
+        <div class="flex justify-end gap-2 mt-5">
+            {% if appointment.status != 'cancelled' %}
+                <a href="{% url 'appointment-update' appointment.pk %}" class="btn btn-sm btn-outline">
+                    Edit
+                </a>
+
+                <a href="{% url 'appointment-cancel' appointment.pk %}" class="btn btn-sm btn-warning">
+                    Cancel
+                </a>
+            {% endif %}
+
+            <a href="{% url 'appointment-delete' appointment.pk %}" class="btn btn-sm btn-error">
+                Delete
+            </a>
+        </div>
+
+    </div>
+</div>
+
+{% empty %}
+
+<div class="col-span-full">
+    <div class="bg-base-100 rounded-box shadow-md border border-base-300 p-10 text-center">
+        <h2 class="text-2xl font-bold">No appointments found</h2>
+        <p class="text-gray-500 mt-2">
+            Try another filter or create a new appointment.
+        </p>
+        <a href="{% url 'service-list' %}" class="btn btn-primary mt-5">
+            Browse Services
+        </a>
+    </div>
+</div>
+
+{% endfor %}

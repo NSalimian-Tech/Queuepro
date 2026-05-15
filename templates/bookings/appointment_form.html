@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="mb-8">
+    <div class="hero bg-gradient-to-br from-primary to-secondary text-primary-content rounded-box shadow-xl">
+        <div class="hero-content py-10 text-center">
+            <div>
+                <div class="badge badge-outline badge-lg mb-4">
+                    Appointment Booking
+                </div>
+
+                <h1 class="text-4xl font-bold">
+                    Book Your Appointment
+                </h1>
+
+                <p class="mt-3 opacity-90">
+                    Select a service, choose a time slot, and manage your booking with ease.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="max-w-2xl mx-auto">
+    <div class="card bg-base-100 shadow-xl border border-base-300">
+        <div class="card-body">
+
+            <h2 class="text-3xl font-bold mb-2">
+                Appointment Details
+            </h2>
+
+            <p class="text-gray-500 mb-6">
+                Business hours are 9:00 AM to 5:00 PM. The system prevents overlapping appointments automatically.
+            </p>
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-error mb-4">
+                    <span>{{ form.non_field_errors }}</span>
+                </div>
+            {% endif %}
+
+            <form method="post" class="space-y-5">
+                {% csrf_token %}
+
+                <div>
+                    <label class="label">
+                        <span class="label-text font-semibold">Service</span>
+                    </label>
+                    {{ form.service }}
+
+                    {% if form.service.errors %}
+                        <div class="text-error text-sm mt-1">
+                            {{ form.service.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label class="label">
+                        <span class="label-text font-semibold">Date</span>
+                    </label>
+                    {{ form.date }}
+
+                    {% if form.date.errors %}
+                        <div class="text-error text-sm mt-1">
+                            {{ form.date.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <label class="label">
+                        <span class="label-text font-semibold">Time</span>
+                    </label>
+                    {{ form.time }}
+
+                    {% if form.time.errors %}
+                        <div class="text-error text-sm mt-1">
+                            {{ form.time.errors }}
+                        </div>
+                    {% endif %}
+
+                    <p class="text-sm text-gray-500 mt-2">
+                        Available slots are shown in 30-minute intervals.
+                    </p>
+                </div>
+
+                <div>
+                    <label class="label">
+                        <span class="label-text font-semibold">Notes</span>
+                    </label>
+                    {{ form.notes }}
+
+                    {% if form.notes.errors %}
+                        <div class="text-error text-sm mt-1">
+                            {{ form.notes.errors }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="alert alert-info">
+                    <span>
+                        Tip: Longer services automatically reserve enough time and block overlapping bookings.
+                    </span>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-3 pt-4">
+                    <button type="submit" class="btn btn-primary flex-1">
+                        Save Appointment
+                    </button>
+
+                    <a href="{% url 'appointment-list' %}" class="btn btn-outline flex-1">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
